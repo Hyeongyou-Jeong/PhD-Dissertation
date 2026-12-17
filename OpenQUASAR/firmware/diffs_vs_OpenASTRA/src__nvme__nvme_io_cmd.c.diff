@@ -1,6 +1,15 @@
 --- a/AISSDFTL/src/nvme/nvme_io_cmd.c
 +++ b/AISSDFTL/src/nvme/nvme_io_cmd.c
-@@ -40,6 +40,7 @@
+@@ -25,7 +25,7 @@
+ 
+ #include "xil_types.h"
+ #include "xil_printf.h"
+-#include "xtime_l.h"
++#include "xtime_l.h"
+ #include "xparameters.h"
+ 
+ #include "stdio.h"
+@@ -40,10 +40,11 @@
  #include "../ftl_config.h"
  #include "../request_transform.h"
  #include "../gemm/npu_driver.h"
@@ -8,6 +17,11 @@
  
  /* Direct DMA max length enforced by set_direct_*_dma(). */
  #define ACT_XFER_MAX_BYTES		0x1000u
+-
++
+ static void ActReject(unsigned int cmdSlotTag)
+ {
+ 	NVME_COMPLETION cpl;
 @@ -307,6 +308,12 @@
  			handle_nvme_io_gemm(nvmeCmd->cmdSlotTag, nvmeIOCmd);
  			break;

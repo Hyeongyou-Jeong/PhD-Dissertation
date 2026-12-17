@@ -16,7 +16,7 @@
  }
  
  void InitGemmCompletionTable()
-@@ -209,12 +211,20 @@
+@@ -209,13 +211,21 @@
  
  unsigned int CompletionGemmNandRequest(unsigned int reqSlotTag)
  {
@@ -33,9 +33,10 @@
 +	 * abort during boot (observed: DataAbortAddr in this function, DFSR 0x1406). */
  	if(reqPoolPtr->reqPool[reqSlotTag].reqOpt.gemmCmd == 0)
  		return 0;
-+
+ 
 +	hostReq = reqPoolPtr->reqPool[reqSlotTag].nvmeCmdSlotTag;
 +	cnt = gemmNandTable->hostReq[hostReq].reqCnt;
- 
++
  	/* TEP page-level notify while req metadata is still valid. */
  	TepNotifyPageCompletion(reqSlotTag);
+ 

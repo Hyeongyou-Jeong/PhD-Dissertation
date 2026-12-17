@@ -1,0 +1,2 @@
+# The diffs carry the CRLF line endings of the firmware files: keep them byte for byte.
+*.diff -text

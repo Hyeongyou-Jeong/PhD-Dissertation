@@ -10,7 +10,7 @@ The dissertation presents two computational-SSD designs for LLM serving: **ASTRA
 | [`OpenQUASAR/`](OpenQUASAR/) | QUASAR's in-SSD KV page selection (CaKV, NVMe vendor command `0x84`): four new and three changed firmware files on top of OpenASTRA | Ch. 4, Sec. 5.3 | GPL-3.0 |
 | [`QUASAR-vLLM-LMCache/`](QUASAR-vLLM-LMCache/) | QUASAR on vLLM + LMCache: host library, KV connector, LMCache L2 adapter and patch, demo client | Ch. 4, Sec. 5.3 | Apache-2.0 |
 
-`OpenQUASAR/` and `QUASAR-vLLM-LMCache/` are the code that runs the demonstration in the dissertation (Fig. 5.4). `OpenASTRA/` is being prepared for release; see its README.
+`OpenQUASAR/` and `QUASAR-vLLM-LMCache/` are the code that runs the demonstration in the dissertation (Fig. 5.4).
 
 ## How the parts fit
 

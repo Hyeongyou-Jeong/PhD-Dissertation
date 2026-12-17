@@ -1,0 +1,3 @@
+# Keep every file byte for byte as committed (no line-ending conversion on checkout),
+# so that the OpenQUASAR diffs apply to this tree on any platform.
+* -text

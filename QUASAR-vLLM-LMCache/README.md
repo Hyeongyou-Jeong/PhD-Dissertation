@@ -1,6 +1,6 @@
 # QUASAR on vLLM + LMCache
 
-The host side of OpenQUASAR (thesis Section 5.3). vLLM serves the requests and LMCache keeps their KV in host DRAM (L1) and on the Cosmos+ OpenSSD (L2). For a prefix found only on the SSD, the QUASAR connector has the SSD select the KV pages per layer ([CaKV firmware](../OpenQUASAR)) and moves only the selected K/V to the host. vLLM's own paged attention kernel then runs over the selected pages.
+The host side of OpenQUASAR (dissertation Section 5.3). vLLM serves the requests and LMCache keeps their KV in host DRAM (L1) and on the Cosmos+ OpenSSD (L2). For a prefix found only on the SSD, the QUASAR connector has the SSD select the KV pages per layer ([CaKV firmware](../OpenQUASAR)) and moves only the selected K/V to the host. vLLM's own paged attention kernel then runs over the selected pages.
 
 No vLLM source file is changed. LMCache gets one 9-line patch: an L1-only lookup, used to route a request to LMCache (prefix in host DRAM) or to QUASAR (prefix only on the SSD).
 
@@ -46,7 +46,7 @@ Hardware: a Cosmos+ OpenSSD board running OpenASTRA with the [OpenQUASAR firmwar
 
 ## Prototype limits
 
-vLLM's CPU backend with Qwen3-0.6B (bf16), one request at a time (`--max-num-seqs 1`), the whole prompt in one prefill step, `--block-size 64` (one vLLM block of one head is one 16 KiB page), and one stored prefix. CaKV runs on the board's ARM core, and the data moves with 4 KiB activation commands instead of peer-to-peer DMA. Thesis Table 5.7 lists what the target system needs instead.
+vLLM's CPU backend with Qwen3-0.6B (bf16), one request at a time (`--max-num-seqs 1`), the whole prompt in one prefill step, `--block-size 64` (one vLLM block of one head is one 16 KiB page), and one stored prefix. CaKV runs on the board's ARM core, and the data moves with 4 KiB activation commands instead of peer-to-peer DMA. Dissertation Table 5.7 lists what the target system needs instead.
 
 ## License
 

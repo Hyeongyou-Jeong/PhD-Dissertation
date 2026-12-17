@@ -1,6 +1,6 @@
 # OpenQUASAR firmware
 
-QUASAR's in-SSD KV page selection (CaKV) as Cosmos+ OpenSSD firmware (thesis Chapter 4 and Section 5.3). For each KV head, the controller reads the prefix's K pages from NAND, scores every 64-token page with the uploaded queries (softmax, mean over query rows, max-pool, page mean), selects the top-B pages, and returns only the selected K and V pages to the host.
+QUASAR's in-SSD KV page selection (CaKV) as Cosmos+ OpenSSD firmware (dissertation Chapter 4 and Section 5.3). For each KV head, the controller reads the prefix's K pages from NAND, scores every 64-token page with the uploaded queries (softmax, mean over query rows, max-pool, page mean), selects the top-B pages, and returns only the selected K and V pages to the host.
 
 OpenQUASAR adds only firmware to [OpenASTRA](../OpenASTRA): four new and three changed source files. The host side is in [`../QUASAR-vLLM-LMCache`](../QUASAR-vLLM-LMCache).
 

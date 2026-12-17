@@ -12,6 +12,7 @@
 *.upgrade_log
 *.dcp
 *.bit
+!/firmware/OpenSSD2_hw_platform_0/OpenSSD2.bit
 *.bin
 *.ltx
 *.str

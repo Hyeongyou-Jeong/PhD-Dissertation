@@ -1,0 +1,19 @@
+--- a/AISSDFTL/src/nvme/nvme_main.c
++++ b/AISSDFTL/src/nvme/nvme_main.c
+@@ -75,6 +75,7 @@
+ #include "../gemm/npu_driver.h"
+ #include "../gemm/gemm_dispatcher.h"
+ #include "../gemm/tep.h"
++#include "../gemm/cakv.h"
+ #include "../fp_inverter.h"
+ 
+ 
+@@ -145,7 +146,7 @@
+ 					 * Serialize MoE/TEP GEMM (0x80) while one TEP request is active/aborting.
+ 					 * Normal read/write remain eligible. Re-queue GEMM if busy.
+ 					 */
+-					if ((ioCmd->OPC == IO_NVM_GEMM) && TepIsActive())
++					if (((ioCmd->OPC == IO_NVM_GEMM) || (ioCmd->OPC == IO_NVM_CAKV)) && TepIsActive())
+ 					{
+ 						enqueue_gemm_scheduler(&gemm_scheduler_queue, &nvmeCmd, request_queue_cnt);
+ 						request_queue_cnt++;

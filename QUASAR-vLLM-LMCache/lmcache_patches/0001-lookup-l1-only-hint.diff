@@ -1,0 +1,18 @@
+--- a/lmcache/v1/multiprocess/modules/lookup.py	2026-12-16 17:18:55.975290965 +0900
++++ b/lmcache/v1/multiprocess/modules/lookup.py	2026-12-16 17:18:55.975290965 +0900
+@@ -527,6 +527,15 @@
+                 attn_desc,
+                 shard_replication_desc,
+             ),
++            # OpenQUASAR: a lookup that sets "lmcache.hint.l1_only" asks which
++            # prefix chunks are already in L1. The storage manager then serves
++            # it from L1 only (no L2 lookup, no L2 -> L1 load); L1 hits are
++            # read-locked exactly as in a normal lookup.
++            allowed_l2_memory_tags=(
++                frozenset()
++                if (key.request_configs or {}).get("lmcache.hint.l1_only")
++                else None
++            ),
+         )
+         handle = self._ctx.storage_manager.submit_prefetch_task(
+             spec,

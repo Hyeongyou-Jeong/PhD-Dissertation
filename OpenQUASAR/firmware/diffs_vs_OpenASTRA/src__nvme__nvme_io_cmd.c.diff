@@ -1,0 +1,23 @@
+--- a/AISSDFTL/src/nvme/nvme_io_cmd.c
++++ b/AISSDFTL/src/nvme/nvme_io_cmd.c
+@@ -40,6 +40,7 @@
+ #include "../ftl_config.h"
+ #include "../request_transform.h"
+ #include "../gemm/npu_driver.h"
++#include "../gemm/cakv.h"
+ 
+ /* Direct DMA max length enforced by set_direct_*_dma(). */
+ #define ACT_XFER_MAX_BYTES		0x1000u
+@@ -307,6 +308,12 @@
+ 			handle_nvme_io_gemm(nvmeCmd->cmdSlotTag, nvmeIOCmd);
+ 			break;
+ 		}
++		case IO_NVM_CAKV:
++		{
++			/* QUASAR in-SSD KV page selection (synchronous; posts its own completion). */
++			CakvExecute(nvmeCmd->cmdSlotTag, nvmeIOCmd->dword);
++			break;
++		}
+ 		default:
+ 		{
+ 			xil_printf("Not Support IO Command OPC: %X\r\n\r\n", opc);

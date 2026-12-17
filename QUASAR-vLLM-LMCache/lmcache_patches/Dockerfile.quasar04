@@ -1,0 +1,8 @@
+# quasar/vllm-lmcache-cpu:0.4 = 0.3 + OpenQUASAR LMCache patches (host/lmcache_patches/*.diff).
+# 0.3 is the image every run up to LOG #60 used; nothing else changes.
+FROM quasar/vllm-lmcache-cpu:0.3
+COPY lmcache_patches/ /tmp/lmcache_patches/
+RUN cd /opt/venv/lib/python3.14/site-packages && \
+    for p in /tmp/lmcache_patches/*.diff; do git apply --verbose -p1 "$p" || exit 1; done && \
+    find lmcache/v1/multiprocess/modules -name '__pycache__' -prune -exec rm -rf {} + && \
+    grep -q lmcache.hint.l1_only lmcache/v1/multiprocess/modules/lookup.py

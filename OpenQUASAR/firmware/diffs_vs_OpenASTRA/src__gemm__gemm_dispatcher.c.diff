@@ -1,0 +1,41 @@
+--- a/AISSDFTL/src/gemm/gemm_dispatcher.c
++++ b/AISSDFTL/src/gemm/gemm_dispatcher.c
+@@ -25,6 +25,7 @@
+ #include "../memory_map.h"
+ #include "npu_driver.h"
+ #include "tep.h"
++#include "cakv.h"
+ #include "../nvme/nvme.h"
+ #include "../request_format.h"
+ #include "../request_allocation.h"
+@@ -40,6 +41,7 @@
+ 	InitGemmCompletionTable();
+ 	InitGemmBufferTable();
+ 	InitTep();
++	InitCakv();
+ }
+ 
+ void InitGemmCompletionTable()
+@@ -209,12 +211,20 @@
+ 
+ unsigned int CompletionGemmNandRequest(unsigned int reqSlotTag)
+ {
+-	unsigned int hostReq = reqPoolPtr->reqPool[reqSlotTag].nvmeCmdSlotTag;
+-	const unsigned int cnt = gemmNandTable->hostReq[hostReq].reqCnt;
++	unsigned int hostReq;
++	unsigned int cnt;
+ 	unsigned int returnValue = NAND_REQ_FOR_GEMM_RUNNING;
+ 
++	/* [OpenQUASAR fix 2026-12-14] check gemmCmd BEFORE touching gemmNandTable.
++	 * Non-GEMM requests (NAND reset/erase at boot, GC, host I/O) may carry a stale
++	 * nvmeCmdSlotTag, and gemmNandTable is NULL until InitGemmTable(). Reading
++	 * gemmNandTable->hostReq[stale] first caused an intermittent imprecise external
++	 * abort during boot (observed: DataAbortAddr in this function, DFSR 0x1406). */
+ 	if(reqPoolPtr->reqPool[reqSlotTag].reqOpt.gemmCmd == 0)
+ 		return 0;
++
++	hostReq = reqPoolPtr->reqPool[reqSlotTag].nvmeCmdSlotTag;
++	cnt = gemmNandTable->hostReq[hostReq].reqCnt;
+ 
+ 	/* TEP page-level notify while req metadata is still valid. */
+ 	TepNotifyPageCompletion(reqSlotTag);
